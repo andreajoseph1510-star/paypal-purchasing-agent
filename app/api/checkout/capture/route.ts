@@ -14,7 +14,10 @@ export async function POST(request: Request) {
 
     // Safe to call twice (page refresh): return the purchase we already recorded.
     const existing = listEntries().find(
-      (e) => e.type === "purchase" && (e.detail as any)?.orderId === orderId
+    (e) =>
+     e.type === "purchase" &&
+     ((e.detail as any)?.orderId === orderId ||
+       (e.detail as any)?.proposalId === entry.id)
     );
     if (existing) {
       return NextResponse.json({ ok: true, already: true, product, amount: existing.amount });
